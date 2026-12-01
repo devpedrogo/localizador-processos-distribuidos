@@ -1,0 +1,8 @@
+{
+  "/pje/seam/resource/rest": {
+    "target": "https://pje.tre-se.jus.br",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
