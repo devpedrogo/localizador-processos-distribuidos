@@ -1,0 +1,549 @@
+:root {
+  --tre-blue-dark: #073b73;
+  --tre-blue: #0b4a8f;
+  --tre-blue-light: #e8f1fa;
+  --tre-blue-badge: #dce8f5;
+  --tre-bg: #f3f5f8;
+  --tre-border: #dfe5ee;
+  --tre-text: #1e293b;
+  --tre-muted: #64748b;
+}
+
+.tre-page {
+  min-height: 100vh;
+  background-color: var(--tre-bg);
+  color: var(--tre-text);
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+.tre-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Topbar */
+.tre-topbar {
+  background: linear-gradient(90deg, var(--tre-blue-dark) 0%, var(--tre-blue) 100%);
+  color: #fff;
+  height: 64px;
+  display: flex;
+  align-items: center;
+
+  .topbar-content {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand-group,
+  .accessibility-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    display: grid;
+    place-items: center;
+
+    mat-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .brand-titles {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+
+    .brand-sigla {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-nome {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+  }
+
+  .topbar-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .system-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .acc-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+
+    mat-icon {
+      font-size: 19px;
+      width: 19px;
+      height: 19px;
+    }
+  }
+
+  .font-controls {
+    display: flex;
+    gap: 6px;
+
+    button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+    }
+  }
+}
+
+/* Subheader */
+.tre-subheader {
+  background: #eaf0f7;
+  border-bottom: 1px solid var(--tre-border);
+  padding: 20px 0;
+
+  .subheader-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .subheader-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--tre-blue-badge);
+    color: var(--tre-blue);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    color: var(--tre-muted);
+  }
+}
+
+/* Main Grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 40px;
+  align-items: start;
+}
+
+/* Sidebar */
+.sidebar-card {
+  background: #fff;
+  border: 1px solid var(--tre-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+  .sidebar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+
+    mat-icon {
+      color: var(--tre-blue);
+      background: var(--tre-blue-light);
+      padding: 6px;
+      border-radius: 8px;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      box-sizing: content-box;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+  }
+}
+
+/* Estilização do MatCalendar */
+.calendar-wrapper {
+  .mat-calendar {
+    font-family: inherit;
+  }
+
+  .mat-calendar-header {
+    padding: 4px 0 8px;
+  }
+
+  .mat-calendar-table-header th {
+    color: var(--tre-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .mat-calendar-body-cell-content {
+    border-radius: 8px !important;
+  }
+
+  /* Dias sem processos (desabilitados pelo dateFilter) */
+  .mat-calendar-body-disabled {
+    cursor: not-allowed;
+
+    .mat-calendar-body-cell-content {
+      color: #cbd5e1 !important;
+      background-color: transparent !important;
+    }
+  }
+
+  /* Dias que possuem processos distribuídos (clicáveis) */
+  .dia-com-processo:not(.mat-calendar-body-disabled) {
+    cursor: pointer;
+
+    .mat-calendar-body-cell-content {
+      background-color: var(--tre-blue-light);
+      color: var(--tre-blue);
+      font-weight: 600;
+    }
+
+    &:hover .mat-calendar-body-cell-content {
+      background-color: var(--tre-blue-badge);
+    }
+  }
+
+  /* Dia selecionado */
+  .mat-calendar-body-selected {
+    background-color: var(--tre-blue) !important;
+    color: #fff !important;
+    font-weight: 700;
+  }
+}
+
+.selected-date-box {
+  margin-top: 14px;
+  background: #f1f5f9;
+  border: 1px solid var(--tre-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .box-icon {
+    color: var(--tre-blue);
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .box-text {
+    display: flex;
+    flex-direction: column;
+
+    .label {
+      font-size: 0.78rem;
+      color: var(--tre-muted);
+    }
+
+    .value {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .value-placeholder {
+      font-size: 0.85rem;
+      color: var(--tre-muted);
+      font-style: italic;
+    }
+  }
+}
+
+/* Results Area */
+.results-header-card {
+  background: #fff;
+  border: 1px solid var(--tre-border);
+  border-radius: 12px;
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--tre-muted);
+  }
+
+  .count-badge {
+    background: var(--tre-blue-badge);
+    color: var(--tre-blue);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+}
+
+.state-card {
+  background: #fff;
+  border: 1px solid var(--tre-border);
+  border-radius: 12px;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--tre-muted);
+  text-align: center;
+
+  mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  &.error {
+    color: #b91c1c;
+  }
+}
+
+/* Process Cards */
+.process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.process-card {
+  background: #fff;
+  border: 1px solid var(--tre-border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+  .card-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .eletronico-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--tre-blue-light);
+    color: var(--tre-blue);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .card-top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .distribuido-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--tre-muted);
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--tre-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      background: #f1f5f9;
+      color: var(--tre-text);
+    }
+  }
+
+  .process-title {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tre-blue);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 32px;
+    padding-bottom: 16px;
+  }
+
+  .info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    .item-icon {
+      color: var(--tre-blue);
+      font-size: 19px;
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .item-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .item-value {
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.4;
+
+      &.block {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      &.muted {
+        color: var(--tre-muted);
+        font-style: italic;
+      }
+    }
+
+    .oab-tag {
+      color: var(--tre-muted);
+      font-size: 0.78rem;
+    }
+  }
+
+  .process-footer {
+    border-top: 1px solid #eef2f6;
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .footer-row {
+      display: grid;
+      grid-template-columns: 20px 95px 1fr;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .item-icon {
+      color: var(--tre-blue);
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      align-self: center;
+    }
+
+    .footer-label {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .footer-value {
+      color: #334155;
+      line-height: 1.4;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-card .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
