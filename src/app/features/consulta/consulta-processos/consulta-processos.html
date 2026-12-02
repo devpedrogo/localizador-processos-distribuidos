@@ -1,0 +1,227 @@
+<div class="tre-page">
+  <!-- Barra Institucional Superior -->
+  <header class="tre-topbar">
+    <div class="tre-container topbar-content">
+      <div class="brand-group">
+        <div class="brand-emblem">
+          <mat-icon>account_balance</mat-icon>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-sigla">TRE-SE</span>
+          <span class="brand-nome">Tribunal Regional Eleitoral de Sergipe</span>
+        </div>
+        <span class="topbar-divider"></span>
+        <span class="system-title">Consulta Pública</span>
+      </div>
+
+      <div class="accessibility-group">
+        <span class="acc-label">
+          <mat-icon>accessibility_new</mat-icon>
+          Acessibilidade
+        </span>
+        <span class="topbar-divider"></span>
+        <div class="font-controls">
+          <button type="button" (click)="alterarFonte(-5)" title="Diminuir fonte">A<sup>-</sup></button>
+          <button type="button" (click)="alterarFonte(0)" title="Fonte padrão">A</button>
+          <button type="button" (click)="alterarFonte(5)" title="Aumentar fonte">A<sup>+</sup></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subheader da Página -->
+  <section class="tre-subheader">
+    <div class="tre-container subheader-content">
+      <div class="subheader-icon">
+        <mat-icon>description</mat-icon>
+      </div>
+      <div>
+        <h1>Processos Distribuídos</h1>
+        <p>Consulte os processos distribuídos e redistribuídos no âmbito do TRE-SE.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal (2 Colunas) -->
+  <main class="tre-container main-grid">
+    <!-- Coluna Esquerda: Seletor de Data -->
+    <aside class="sidebar-card">
+      <div class="sidebar-title">
+        <mat-icon>event</mat-icon>
+        <h2>Selecionar data</h2>
+      </div>
+
+      <div class="calendar-wrapper">
+        <mat-calendar
+          [selected]="dataSelecionada()"
+          [dateFilter]="dateFilter()"
+          [dateClass]="dateClass()"
+          (viewChanged)="onViewChanged($event)"
+          (selectedChange)="onSelecionarData($event)">
+        </mat-calendar>
+      </div>
+
+      <div class="selected-date-box">
+        <mat-icon class="box-icon">today</mat-icon>
+        <div class="box-text">
+          <span class="label">Data selecionada</span>
+          @if (dataSelecionada(); as data) {
+            <strong class="value">{{ data | date:'dd/MM/yyyy' }}</strong>
+          } @else {
+            <span class="value-placeholder">Selecione um dia destacado</span>
+          }
+        </div>
+      </div>
+    </aside>
+
+    <!-- Coluna Direita: Resultados da Consulta -->
+    <section class="results-area">
+      <div class="results-header-card">
+        <div>
+          <h2>Resultados da consulta</h2>
+          <p>{{ dataConsultadaExtenso() }}</p>
+        </div>
+        @if (dataConsultada()) {
+          <span class="count-badge">
+            {{ processos().length }}
+            {{ processos().length === 1 ? 'processo encontrado' : 'processos encontrados' }}
+          </span>
+        }
+      </div>
+
+      @if (carregando()) {
+        <div class="state-card">
+          <mat-spinner diameter="38"></mat-spinner>
+          <p>Buscando processos distribuídos...</p>
+        </div>
+      } @else if (erro()) {
+        <div class="state-card error">
+          <mat-icon>error</mat-icon>
+          <p>{{ erro() }}</p>
+        </div>
+      } @else if (!dataConsultada()) {
+        <div class="state-card">
+          <mat-icon>event_available</mat-icon>
+          <p>Clique em um dos dias destacados no calendário para visualizar os processos distribuídos.</p>
+        </div>
+      } @else if (processos().length === 0) {
+        <div class="state-card">
+          <mat-icon>folder_off</mat-icon>
+          <p>Nenhum processo distribuído encontrado para esta data.</p>
+        </div>
+      } @else {
+        <div class="process-list">
+          @for (proc of processos(); track proc.id) {
+            <article class="process-card">
+              <!-- Topo do Card -->
+              <div class="card-top-bar">
+                <span class="eletronico-badge">
+                  <mat-icon>computer</mat-icon>
+                  Processo Eletrônico
+                </span>
+
+                <div class="card-top-right">
+                  <span class="distribuido-time">
+                    <mat-icon>schedule</mat-icon>
+                    Distribuído em {{ proc.dataHora | date:'dd/MM/yyyy \'às\' HH:mm:ss' }}
+                  </span>
+                  <button
+                    type="button"
+                    class="toggle-btn"
+                    (click)="alternarCard(proc.id)"
+                    [attr.aria-label]="isRecolhido(proc.id) ? 'Expandir detalhes' : 'Recolher detalhes'">
+                    <mat-icon>
+                      {{ isRecolhido(proc.id) ? 'expand_more' : 'expand_less' }}
+                    </mat-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Título do Processo -->
+              <h3 class="process-title">
+                {{ proc.classe.descricao }} Nº {{ proc.numero }}
+              </h3>
+
+              <!-- Corpo Expansível -->
+              @if (!isRecolhido(proc.id)) {
+                <div class="process-grid">
+                  <!-- Coluna 1: Origem e Partes -->
+                  <div class="info-col">
+                    <div class="info-item">
+                      <mat-icon class="item-icon">location_on</mat-icon>
+                      <div>
+                        <span class="item-label">Origem</span>
+                        <span class="item-value">{{ proc.origem }}</span>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <mat-icon class="item-icon">groups</mat-icon>
+                      <div>
+                        <span class="item-label">Partes</span>
+                        @for (parte of proc.partes; track $index) {
+                          <span class="item-value block">
+                            <strong>{{ parte.descricao }}:</strong>
+                            {{ formatarIntegrantes(parte.integrantes) }}
+                          </span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Coluna 2: Advogados e Relator -->
+                  <div class="info-col">
+                    <div class="info-item">
+                      <mat-icon class="item-icon">balance</mat-icon>
+                      <div>
+                        <span class="item-label">Advogado</span>
+                        @let advogados = obterAdvogadosUnicos(proc);
+                        @if (advogados.length > 0) {
+                          @for (adv of advogados; track adv.id) {
+                            <span class="item-value block">
+                              {{ adv.nome }}
+                              @if (adv.codigoOAB) {
+                                <small class="oab-tag">(OAB/{{ adv.ufOAB }} {{ adv.codigoOAB }})</small>
+                              }
+                            </span>
+                          }
+                        } @else {
+                          <span class="item-value muted">Não informado</span>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <mat-icon class="item-icon">person</mat-icon>
+                      <div>
+                        <span class="item-label">Relator</span>
+                        <span class="item-value">{{ proc.relator }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Rodapé do Card: Resumo e Distribuição -->
+                <div class="process-footer">
+                  <div class="footer-row">
+                    <mat-icon class="item-icon">article</mat-icon>
+                    <span class="footer-label">Resumo</span>
+                    <span class="footer-value">{{ proc.assunto }}</span>
+                  </div>
+
+                  <div class="footer-row">
+                    <mat-icon class="item-icon">account_tree</mat-icon>
+                    <span class="footer-label">Distribuição</span>
+                    <span class="footer-value">
+                      {{ proc.distribuicao }} em {{ proc.dataHora | date:'dd/MM/yyyy HH:mm:ss' }}
+                    </span>
+                  </div>
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </main>
+</div>
