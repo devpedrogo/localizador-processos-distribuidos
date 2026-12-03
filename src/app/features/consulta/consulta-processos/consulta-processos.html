@@ -21,9 +21,30 @@
         </span>
         <span class="topbar-divider"></span>
         <div class="font-controls">
-          <button type="button" (click)="alterarFonte(-5)" title="Diminuir fonte">A<sup>-</sup></button>
-          <button type="button" (click)="alterarFonte(0)" title="Fonte padrão">A</button>
-          <button type="button" (click)="alterarFonte(5)" title="Aumentar fonte">A<sup>+</sup></button>
+          <button
+            type="button"
+            (click)="alterarFonte(-5)"
+            title="Diminuir fonte"
+            aria-label="Diminuir tamanho da fonte"
+          >
+            A<sup>-</sup>
+          </button>
+          <button
+            type="button"
+            (click)="alterarFonte(0)"
+            title="Fonte padrão"
+            aria-label="Restaurar tamanho padrão da fonte"
+          >
+            A
+          </button>
+          <button
+            type="button"
+            (click)="alterarFonte(5)"
+            title="Aumentar fonte"
+            aria-label="Aumentar tamanho da fonte"
+          >
+            A<sup>+</sup>
+          </button>
         </div>
       </div>
     </div>
@@ -57,7 +78,8 @@
           [dateFilter]="dateFilter()"
           [dateClass]="dateClass()"
           (viewChanged)="onViewChanged($event)"
-          (selectedChange)="onSelecionarData($event)">
+          (selectedChange)="onSelecionarData($event)"
+        >
         </mat-calendar>
       </div>
 
@@ -66,7 +88,7 @@
         <div class="box-text">
           <span class="label">Data selecionada</span>
           @if (dataSelecionada(); as data) {
-            <strong class="value">{{ data | date:'dd/MM/yyyy' }}</strong>
+            <strong class="value">{{ data | date: 'dd/MM/yyyy' }}</strong>
           } @else {
             <span class="value-placeholder">Selecione um dia destacado</span>
           }
@@ -102,7 +124,10 @@
       } @else if (!dataConsultada()) {
         <div class="state-card">
           <mat-icon>event_available</mat-icon>
-          <p>Clique em um dos dias destacados no calendário para visualizar os processos distribuídos.</p>
+          <p>
+            Clique em um dos dias destacados no calendário para visualizar os processos
+            distribuídos.
+          </p>
         </div>
       } @else if (processos().length === 0) {
         <div class="state-card">
@@ -123,13 +148,18 @@
                 <div class="card-top-right">
                   <span class="distribuido-time">
                     <mat-icon>schedule</mat-icon>
-                    Distribuído em {{ proc.dataHora | date:'dd/MM/yyyy \'às\' HH:mm:ss' }}
+                    Distribuído em {{ proc.dataHora | date: "dd/MM/yyyy 'às' HH:mm:ss" }}
                   </span>
                   <button
                     type="button"
                     class="toggle-btn"
                     (click)="alternarCard(proc.id)"
-                    [attr.aria-label]="isRecolhido(proc.id) ? 'Expandir detalhes' : 'Recolher detalhes'">
+                    [attr.aria-expanded]="!isRecolhido(proc.id)"
+                    [attr.aria-label]="
+                      isRecolhido(proc.id) ? 'Expandir detalhes' : 'Recolher detalhes'
+                    "
+                    [title]="isRecolhido(proc.id) ? 'Expandir detalhes' : 'Recolher detalhes'"
+                  >
                     <mat-icon>
                       {{ isRecolhido(proc.id) ? 'expand_more' : 'expand_less' }}
                     </mat-icon>
@@ -138,9 +168,7 @@
               </div>
 
               <!-- Título do Processo -->
-              <h3 class="process-title">
-                {{ proc.classe.descricao }} Nº {{ proc.numero }}
-              </h3>
+              <h3 class="process-title">{{ proc.classe.descricao }} Nº {{ proc.numero }}</h3>
 
               <!-- Corpo Expansível -->
               @if (!isRecolhido(proc.id)) {
@@ -181,7 +209,9 @@
                             <span class="item-value block">
                               {{ adv.nome }}
                               @if (adv.codigoOAB) {
-                                <small class="oab-tag">(OAB/{{ adv.ufOAB }} {{ adv.codigoOAB }})</small>
+                                <small class="oab-tag"
+                                  >(OAB/{{ adv.ufOAB }} {{ adv.codigoOAB }})</small
+                                >
                               }
                             </span>
                           }
@@ -213,7 +243,7 @@
                     <mat-icon class="item-icon">account_tree</mat-icon>
                     <span class="footer-label">Distribuição</span>
                     <span class="footer-value">
-                      {{ proc.distribuicao }} em {{ proc.dataHora | date:'dd/MM/yyyy HH:mm:ss' }}
+                      {{ proc.distribuicao }} em {{ proc.dataHora | date: 'dd/MM/yyyy HH:mm:ss' }}
                     </span>
                   </div>
                 </div>
